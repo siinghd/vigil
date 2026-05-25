@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vigil - The Internet Changes. We Catch It.</title>
+  <meta name="description" content="Monitor any webpage for changes. Get beautiful visual diffs and smart alerts. Track competitor pricing, TOS changes, job listings, and more.">
+  <meta property="og:title" content="Vigil - Smart Webpage Change Monitoring">
+  <meta property="og:description" content="The internet changes. We catch it. Monitor any webpage and see exactly what changed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vigil.hsingh.app">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" onclick="navigateTo('home'); return false;">
+          <span class="logo-icon">◉</span>
+          <span class="logo-text">vigil</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#feed" class="nav-link" onclick="navigateTo('feed'); return false;">Live Feed</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- HOME VIEW -->
+      <div id="view-home">
+        <!-- Hero -->
+        <section class="hero">
+          <div class="hero-badge">Smart webpage monitoring</div>
+          <h1 class="hero-title">
+            The internet changes.<br>
+            <span class="highlight">We catch it.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Monitor any webpage for changes. See beautiful visual diffs instantly.
+            Track competitor pricing, TOS updates, job listings, and more.
+          </p>
+
+          <!-- Instant Compare -->
+          <div class="hero-tool">
+            <div class="tab-switcher">
+              <button class="tab active" data-tab="compare">Compare Pages</button>
+              <button class="tab" data-tab="track">Track Changes</button>
+            </div>
+
+            <!-- Compare Tab -->
+            <div class="tab-content active" id="tab-compare">
+              <div class="compare-inputs">
+                <div class="input-group">
+                  <label>Page A</label>
+                  <input type="url" id="url1" placeholder="https://example.com/pricing" spellcheck="false">
+                </div>
+                <div class="compare-arrow">⟷</div>
+                <div class="input-group">
+                  <label>Page B</label>
+                  <input type="url" id="url2" placeholder="https://example.com/pricing-old" spellcheck="false">
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btn-compare" onclick="doCompare()">
+                <span class="btn-text">Compare Now</span>
+                <span class="btn-loader" style="display:none">
+                  <span class="spinner"></span> Fetching pages...
+                </span>
+              </button>
+            </div>
+
+            <!-- Track Tab -->
+            <div class="tab-content" id="tab-track">
+              <div class="input-group full">
+                <label>URL to Monitor</label>
+                <input type="url" id="track-url" placeholder="https://competitor.com/pricing" spellcheck="false">
+              </div>
+              <div class="input-group full" style="margin-top: 12px;">
+                <label>Name (optional)</label>
+                <input type="text" id="track-name" placeholder="Competitor pricing page" spellcheck="false">
+              </div>
+              <button class="btn btn-primary" id="btn-track" onclick="doTrack()" style="margin-top: 16px;">
+                <span class="btn-text">Start Tracking</span>
+                <span class="btn-loader" style="display:none">
+                  <span class="spinner"></span> Setting up...
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Area -->
+          <div id="results-area" style="display: none;"></div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="features">
+          <h2 class="section-title">How it works</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">◎</div>
+              <h3>Enter Any URL</h3>
+              <p>Paste any webpage URL. We capture a complete text snapshot instantly - no setup required.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⟐</div>
+              <h3>We Watch For You</h3>
+              <p>Our system checks your pages periodically. When something changes, we detect it immediately.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">◈</div>
+              <h3>Beautiful Diffs</h3>
+              <p>See exactly what changed with highlighted additions and removals. Share diffs with anyone via a link.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h3>Instant Compare</h3>
+              <p>Compare any two pages side-by-side right now. No account needed - just paste and go.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="use-cases">
+          <h2 class="section-title">What people track</h2>
+          <div class="cases-grid">
+            <div class="case-card">
+              <span class="case-tag">Pricing</span>
+              <p>Know the moment a competitor changes their pricing, plans, or features.</p>
+            </div>
+            <div class="case-card">
+              <span class="case-tag">Legal</span>
+              <p>Track Terms of Service and Privacy Policy changes before they affect you.</p>
+            </div>
+            <div class="case-card">
+              <span class="case-tag">Jobs</span>
+              <p>Watch job listing pages and be first to know when new positions open.</p>
+            </div>
+            <div class="case-card">
+              <span class="case-tag">Products</span>
+              <p>Monitor product pages for availability, price drops, or restocks.</p>
+            </div>
+            <div class="case-card">
+              <span class="case-tag">APIs</span>
+              <p>Track API documentation pages for breaking changes and deprecations.</p>
+            </div>
+            <div class="case-card">
+              <span class="case-tag">News</span>
+              <p>Watch government, regulatory, or news pages for critical updates.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing" id="pricing">
+          <h2 class="section-title">Simple pricing</h2>
+          <p class="section-sub">Start free. Upgrade when you need more.</p>
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div class="price-tier">Free</div>
+              <div class="price-amount">$0</div>
+              <div class="price-period">forever</div>
+              <ul class="price-features">
+                <li>3 tracked pages</li>
+                <li>Check every 24 hours</li>
+                <li>Unlimited instant compares</li>
+                <li>Shareable diff links</li>
+              </ul>
+              <button class="btn btn-outline" onclick="document.querySelector('#track-url').focus(); window.scrollTo({top: 0, behavior: 'smooth'});">Get Started</button>
+            </div>
+            <div class="price-card featured">
+              <div class="price-badge">Popular</div>
+              <div class="price-tier">Starter</div>
+              <div class="price-amount">$7<span>/mo</span></div>
+              <div class="price-period">billed monthly</div>
+              <ul class="price-features">
+                <li>25 tracked pages</li>
+                <li>Check every 6 hours</li>
+                <li>Email notifications</li>
+                <li>Change history (90 days)</li>
+                <li>Priority support</li>
+              </ul>
+              <button class="btn btn-primary">Coming Soon</button>
+            </div>
+            <div class="price-card">
+              <div class="price-tier">Pro</div>
+              <div class="price-amount">$19<span>/mo</span></div>
+              <div class="price-period">billed monthly</div>
+              <ul class="price-features">
+                <li>100 tracked pages</li>
+                <li>Check every hour</li>
+                <li>Webhook integrations</li>
+                <li>API access</li>
+                <li>Unlimited history</li>
+              </ul>
+              <button class="btn btn-outline">Coming Soon</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer-inner">
+            <div class="footer-brand">
+              <span class="logo-icon">◉</span>
+              <span class="logo-text">vigil</span>
+            </div>
+            <p class="footer-text">The internet changes. We catch it.</p>
+          </div>
+        </footer>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" style="display: none;">
+        <div class="dashboard">
+          <div class="dash-header">
+            <div>
+              <div class="dash-url" id="dash-url"></div>
+              <div class="dash-meta" id="dash-meta"></div>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn-primary btn-sm" onclick="doManualCheck()">
+                <span id="check-btn-text">Check Now</span>
+              </button>
+              <button class="btn btn-outline btn-sm btn-danger" onclick="doDelete()">Stop Tracking</button>
+            </div>
+          </div>
+
+          <div class="dash-stats" id="dash-stats"></div>
+
+          <div class="dash-section">
+            <h3>Change History</h3>
+            <div id="diff-list" class="diff-list"></div>
+          </div>
+
+          <div class="dash-section">
+            <h3>Snapshots</h3>
+            <div id="snapshot-list" class="snapshot-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIFF VIEW -->
+      <div id="view-diff" style="display: none;">
+        <div class="diff-view">
+          <div class="diff-header">
+            <div>
+              <h2 id="diff-title"></h2>
+              <div class="diff-meta" id="diff-meta"></div>
+            </div>
+            <div class="diff-stats-bar" id="diff-stats-bar"></div>
+          </div>
+          <div class="diff-content" id="diff-content"></div>
+        </div>
+      </div>
+
+      <!-- FEED VIEW -->
+      <div id="view-feed" style="display: none;">
+        <div class="feed">
+          <h2 class="section-title">Live Change Feed</h2>
+          <p class="section-sub">Recent changes detected across all tracked pages</p>
+          <div id="feed-list" class="feed-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

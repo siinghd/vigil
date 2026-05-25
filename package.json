@@ -1,0 +1,14 @@
+{
+  "name": "vigil",
+  "version": "1.0.0",
+  "description": "Smart webpage change monitoring with beautiful diffs",
+  "scripts": {
+    "start": "bun run server.js",
+    "dev": "bun --watch run server.js"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "diff": "^7.0.0",
+    "cheerio": "^1.0.0"
+  }
+}
